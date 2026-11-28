@@ -28,8 +28,12 @@ obj/
 google_drive/
 .cache/
 
-# Node (if added later)
+# Node / backend build outputs and local configuration
 node_modules/
+backend/dist/
+.env
+.env.*
+!.env.example
 
 # Private owner material — NEVER commit to public repo
 private/

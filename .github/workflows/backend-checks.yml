@@ -1,0 +1,30 @@
+name: Backend 82 checks
+on:
+  push:
+    paths: ['backend/**', 'scripts/audit-backend-science.py', '.github/workflows/backend-checks.yml']
+  pull_request:
+    paths: ['backend/**', 'scripts/audit-backend-science.py', '.github/workflows/backend-checks.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: npm ci
+        working-directory: backend
+      - run: npm run build && npm test
+        working-directory: backend
+      - run: python3 scripts/audit-backend-science.py
+      - run: npm audit --omit=dev --audit-level=high
+        working-directory: backend
+      - run: docker build -t atavision-backend:test backend
