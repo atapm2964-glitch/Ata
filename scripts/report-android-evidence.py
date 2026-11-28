@@ -6,7 +6,7 @@ from pathlib import Path
 import json
 folder=Path('evidence')
 checks={}
-for name in ['android-api.txt','integrity.txt','install.txt','launch.txt','process.txt','same-artifact-reinstall.txt','crashes.txt']:
+for name in ['android-api.txt','integrity.txt','install.txt','launch.txt','process.txt','same-artifact-reinstall.txt','crashes.txt','hierarchy-status.txt']:
  p=folder/name
  text=p.read_text(errors='replace') if p.exists() else '(not generated; inspect emulator setup or earlier step)'
  checks[name]=text[:2500]

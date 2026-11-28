@@ -40,6 +40,19 @@ try {
  checks.push('UI restore of the downloaded full backup, including local profile rollback');
  await p.reload();await p.waitForFunction(()=>window.atavisionRoute?.view==='dash');
  assert.equal(await p.evaluate(()=>profile.first),'سارا');checks.push('profile persists after file reload');
+ if(process.env.ART_PACK){
+  await p.evaluate(()=>go('about'));
+  await p.locator('#art-gallery > summary').click();
+  await p.locator('#art-pack-file').setInputFiles(resolve(root,process.env.ART_PACK));
+  await p.waitForFunction(()=>window.ATAVISION_ARTPACK_80?.has('ui-home'));
+  const preview=p.locator('[data-art-preview]').first(),id=await preview.getAttribute('data-art-preview');
+  await preview.click();
+  const event=p.waitForEvent('download');await p.locator('#ai-art-download').click();
+  const art=await event,artPath=resolve(root,'.cache/offline-art-check.webp');await art.saveAs(artPath);
+  const manifest=JSON.parse(readFileSync(resolve(root,'backend/art-manifest.json'),'utf8'));
+  assert.equal(createHash('sha256').update(readFileSync(artPath)).digest('hex'),manifest.items[id].sha256);
+  checks.push('optional 88-image ZIP loaded through UI; selected large-image download matches original SHA-256');
+ }
  await p.evaluate(()=>go('settings'));await p.screenshot({path:resolve(root,'.cache/offline82-phone.png'),fullPage:true});
  assert.deepEqual(network,[]);assert.deepEqual(errors,[]);
  writeFileSync(resolve(root,process.env.BROWSER_REPORT??'docs/BROWSER-OFFLINE82.json'),JSON.stringify({passed:true,html_sha256:createHash('sha256').update(readFileSync(file)).digest('hex'),scope:'Chromium file:// mobile viewport with networking disabled; not a real Android file viewer or APK installation',checks,httpRequests:network,pageErrors:errors,screenWidth:390},null,2)+'\n');

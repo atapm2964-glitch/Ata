@@ -9,7 +9,8 @@
     "88 embedded art entries retained; purchase panel and inherited license gate present, not bypassed",
     "real UI download of full JSON backup including routine without a server",
     "UI restore of the downloaded full backup, including local profile rollback",
-    "profile persists after file reload"
+    "profile persists after file reload",
+    "optional 88-image ZIP loaded through UI; selected large-image download matches original SHA-256"
   ],
   "httpRequests": [],
   "pageErrors": [],

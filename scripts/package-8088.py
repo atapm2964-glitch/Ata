@@ -4,8 +4,8 @@ from pathlib import Path
 import hashlib,json,subprocess,zipfile
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'.cache/deliverables';OUT.mkdir(exist_ok=True,parents=True)
-def write(z,name,data):
- i=zipfile.ZipInfo(name,(2026,1,1,0,0,0));i.compress_type=zipfile.ZIP_DEFLATED;i.create_system=3;i.external_attr=0o100644<<16;z.writestr(i,data)
+def write(z,name,data,stored=False):
+ i=zipfile.ZipInfo(name,(2026,1,1,0,0,0));i.compress_type=zipfile.ZIP_STORED if stored else zipfile.ZIP_DEFLATED;i.create_system=3;i.external_attr=0o100644<<16;z.writestr(i,data)
 def checksum(p):
  h=hashlib.sha256(p.read_bytes()).hexdigest();p.with_suffix(p.suffix+'.sha256').write_text(h+'  '+p.name+'\n');return h
 def verify(p):
@@ -16,8 +16,8 @@ with zipfile.ZipFile(artfile,'w') as z:
  for _,item in sorted(art['items'].items()):
   b=(ROOT/'private/server-art'/item['name']).read_bytes()
   assert len(b)==item['bytes'] and hashlib.sha256(b).hexdigest()==item['sha256']
-  write(z,item['name'],b)
- write(z,'ART-SHA256.json',json.dumps(art,ensure_ascii=False,indent=2).encode())
+  write(z,item['name'],b,stored=True)
+ write(z,'MANIFEST-16K-80.json',json.dumps(art,ensure_ascii=False,indent=2).encode(),stored=True)
 verify(artfile);print(artfile.name,artfile.stat().st_size,checksum(artfile))
 tracked=subprocess.check_output(['git','ls-files','android','windows','tests/fixtures'],cwd=ROOT,text=True).splitlines()
 # No prebuilt outputs or keystore paths are part of the native source allowlist.

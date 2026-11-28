@@ -22,10 +22,15 @@ if grep -q "Process: $package" evidence/crashes.txt; then
   echo '::error::Application crashed after launch; inspect crash evidence.'
   exit 1
 fi
-adb shell uiautomator dump /sdcard/av82-window.xml
-adb pull /sdcard/av82-window.xml evidence/window.xml
-adb exec-out screencap -p > evidence/launch.png
 # This checks same-certificate reinstall only, not upgrade from v80 or earlier CI builds.
 adb install -r "$apk" 2>&1 | tee evidence/same-artifact-reinstall.txt
 grep -q '^Success' evidence/same-artifact-reinstall.txt
+# Accessibility hierarchy dumping can fail while an otherwise live WebView never
+# becomes idle. It is diagnostic evidence, NOT an install/process assertion.
+if timeout 30 adb shell uiautomator dump /sdcard/av82-window.xml > evidence/hierarchy-status.txt 2>&1; then
+  adb pull /sdcard/av82-window.xml evidence/window.xml >> evidence/hierarchy-status.txt 2>&1 || echo 'Hierarchy pull failed' >> evidence/hierarchy-status.txt
+else
+  echo '::warning::Accessibility hierarchy was unavailable; installation/process assertions remain separate.'
+fi
+adb exec-out screencap -p > evidence/launch.png || echo 'Screenshot unavailable' > evidence/screenshot-status.txt
 echo '::notice::Fresh emulator installation, process launch and same-artifact reinstall passed. Real-device and v80 upgrade remain unverified.'
