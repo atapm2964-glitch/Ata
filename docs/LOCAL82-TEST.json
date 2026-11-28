@@ -1,0 +1,29 @@
+{
+  "status": "local-release-candidate",
+  "package": "AtaVision-82.0.0.0-Server-RC1-Local.zip",
+  "sha256": "17511437e13bb14a55e17150d4fc7c198bbc2da36ea9c122c475d7ba1acf97e6",
+  "bytes": 72351011,
+  "drive_file_id": "1k60MIpPLITXakV8IeWyv2OpEnn0fxUiI",
+  "drive_hash_verified": true,
+  "environment": "Linux sandbox, Node.js 22.22.3",
+  "extracted_package_in_path_with_spaces": true,
+  "npm_ci_and_build_from_extracted_package": "passed",
+  "local_launcher_test_groups": 3,
+  "local_launcher_tests": "passed",
+  "backend_api_test_groups": 9,
+  "backend_api_tests": "passed",
+  "authenticated_art_files_verified_from_extracted_package": 88,
+  "checks": [
+    "stable platform-specific data location and strict CLI options",
+    "SQLite backup includes committed WAL data",
+    "snapshot refuses overwrite",
+    "real process startup with loopback-only launcher configuration",
+    "registration disabled by default and enabled explicitly",
+    "account login survives server process restart"
+  ],
+  "windows_cmd_execution_tested": false,
+  "macos_execution_tested": false,
+  "android_installation_tested": false,
+  "public_deployment": false,
+  "apk_exe_included": false
+}
