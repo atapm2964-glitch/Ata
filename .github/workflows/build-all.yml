@@ -5,6 +5,11 @@ on:
     tags:
       - "v82.*"
   workflow_dispatch:
+    inputs:
+      draft_release:
+        description: 'Attach verified build outputs to an unpublished draft (not a public release)'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -93,7 +98,7 @@ jobs:
   release:
     needs: [html, android, windows]
     runs-on: ubuntu-latest
-    if: false # Release disabled until runtime verification; build artifacts only
+    if: github.event_name == 'workflow_dispatch' && inputs.draft_release
     steps:
       - uses: actions/download-artifact@v4
         with:
@@ -105,6 +110,10 @@ jobs:
           cat SHA256SUMS-82.0.0.0
       - uses: softprops/action-gh-release@v2
         with:
+          tag_name: v82.0.0.0-server-rc1
+          target_commitish: ${{ github.sha }}
+          draft: true
+          name: AtaVision 82 Server RC1 — NOT production approved
           files: |
             dist/**/*.html
             dist/**/*.apk
@@ -112,8 +121,9 @@ jobs:
             SHA256SUMS-82.0.0.0
           body: |
             ## AtaVision 82.0.0.0
-            - کد اشتراک تازهٔ AV81؛ کدهای ۸۰ معتبر نیستند.
-            - برنامه آفلاین‌اول؛ بررسی به‌روزرسانی از GitHub Pages.
+            - Server RC1: requires your own deployed HTTPS backend.
+            - AV82 account-bound online codes; legacy codes are backup data only.
+            - Not tested on actual Android or Windows hardware. No antivirus certification.
             - قبل از اجرا، هش را با `SHA256SUMS-82.0.0.0` بررسی کنید.
             - APK در CI با گواهی debug امضا شده است؛ برای ارتقای درجا از ۸۰،
               گواهی باید همان گواهی ۸۰ باشد (رجوع به docs/SECURITY-fa.md).
