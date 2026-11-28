@@ -32,7 +32,7 @@ export class Store {
   }
   entitlement(id: number) {
     const row = this.db.prepare('SELECT * FROM entitlements WHERE user_id=?').get(id) as {issued: number; expires: number; months: number; revoked: number} | undefined;
-    return row ? { active: !row.revoked && row.issued <= Date.now() && row.expires > Date.now(), reason: row.revoked ? 'revoked' : row.expires <= Date.now() ? 'expired' : 'active', issuedAt: row.issued / 1000, expiresAt: row.expires / 1000, months: row.months } : {active: false, reason: 'missing'};
+    return row ? { active: !row.revoked && row.issued <= Date.now() && row.expires > Date.now(), reason: row.revoked ? 'revoked' : row.expires <= Date.now() ? 'expired' : row.issued > Date.now() ? 'future' : 'active', issuedAt: row.issued / 1000, expiresAt: row.expires / 1000, months: row.months } : {active: false, reason: 'missing'};
   }
   transaction<T>(fn: () => T): T {
     this.db.exec('BEGIN IMMEDIATE');

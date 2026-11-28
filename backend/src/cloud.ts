@@ -108,7 +108,7 @@ export async function cloudRoutes(app: FastifyInstance, options: CloudOptions) {
   const artManifest = JSON.parse(readFileSync(resolve('art-manifest.json'), 'utf8')) as {items:Record<string,{name:string;sha256:string;width:number;height:number;bytes:number}>};
   app.get('/api/v1/art',{preHandler:auth},async()=>({items:artManifest.items}));
   app.get<{Params:{id:string}}>('/media/:id',{preHandler:auth},async(r,reply)=>{
-    const item=artManifest.items[r.params.id];
+    const item=Object.hasOwn(artManifest.items,r.params.id)?artManifest.items[r.params.id]:undefined;
     if(!item||!options.artDir)return reply.code(404).send({error:'Art not installed'});
     const path=resolve(options.artDir,item.name);
     // Only manifest-listed files, never a caller-supplied path.
