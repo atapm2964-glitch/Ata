@@ -1,48 +1,21 @@
-# AtaVision — نسخهٔ ۸۲ (GitHub Pages + Actions + Releases)
+# AtaVision 82 — پیش‌نمایش آزمایشی
 
-محیط آموزشی فیزیک **AtaVision** — نسخهٔ ۸۲. برنامه آفلاین‌اول است؛ GitHub فقط برای
-هاست استاتیک (Pages)، ساخت خودکار (Actions) و انتشار (Releases) استفاده می‌شود.
-بک‌اند داینامیک (حساب/همگام‌سازی/پنل) روی GitHub وجود ندارد و در این نسخه ساخته نشده است.
+**این خروجی نسخهٔ نهایی یا جایگزین تأییدشدهٔ ۸۰ نیست.** HTML بر پایهٔ ۸۱ محلی (با مبنای ۱۰.۱) است. برابری قابلیت‌ها، اشتراک، متن خرید و مهاجرت داده با ۸۰ تأیید نشده‌اند. تصاویر به ۱۶K تبدیل نشده‌اند.
 
-## خروجی‌ها
+## فایل‌ها
+- `web/AtaVision-82.0.0.0-Offline.html` — پیش‌نمایش آفلاین
+- `android/` — پوستهٔ Java/WebView؛ گواهی debug جدید CI، نه گواهی نسخهٔ ۸۰
+- `windows/AtaVision.Windows/` — پوستهٔ C#/.NET 8/WebView2؛ پرتابل و نصب‌کننده؛ نیازمند WebView2 Runtime
+- `docs/BUILD-82-fa.md` — منابع اصلی پژوهش Apple، تغییرات و محدودیت‌ها
+- `docs/TEST-SUMMARY-82.json` — نتیجهٔ بررسی‌های استاتیک، نه گواهی صفر باگ
+- `scripts/check-v82.py` — اجرای مجدد بررسی‌ها با Python 3 و Node
 
-| خروجی | مسیر در مخزن | ساخت |
-|---|---|---|
-| HTML مستقل | `web/AtaVision-82.0.0.0-Offline.html` | کپی مستقیم؛ روی Pages هم منتشر می‌شود |
-| Android APK | `android/` | GitHub Actions (`build-all.yml`) |
-| Windows EXE پرتابل x64 | `windows/` | GitHub Actions |
-| Windows EXE نصب‌کننده x64 | `windows/` | GitHub Actions (Inno Setup) |
+## ساخت
+Workflow `build-all.yml` با `workflow_dispatch` روی همین شاخه اجرا می‌شود. انتشار Release خودکار فعلاً غیرفعال است. وضعیت ساخت را در Actions ببینید؛ وجود نام فایل در manifest به‌تنهایی به معنی ساخته‌شدن آن نیست.
 
-## شناسه‌ها (سازگار با نسخهٔ ۸۰)
+## سازگاری و امنیت
+شناسهٔ Android `ir.fizikland.atavision.ios27v905`، origin آن `https://appassets.androidplatform.net/assets/index.html`، origin ویندوز `https://appassets.atavision.test/assets/index.html` و UserData ویندوز `%LOCALAPPDATA%\AtaVision\WindowsDesktop\UserData` ثابت‌اند. این ثبات، تضمین مهاجرت یا سازگاری امضا نیست. قبل از آزمایش پشتیبان بگیرید و نسخهٔ قبلی را حذف نکنید.
 
-- Android applicationId: `ir.fizikland.atavision.ios27v905` (بدون تغییر)
-- Android versionCode نسخهٔ ۸۲: `82000000` (بالاتر از `80000000` نسخهٔ ۸۰)
-- Android AssetLoader origin: `https://appassets.androidplatform.net/assets/index.html`
-- Windows WebView2 origin: `https://appassets.atavision.test/assets/index.html`
-- Windows UserData: `%LOCALAPPDATA%\AtaVision\WindowsDesktop\UserData`
+ابزار خصوصی صدور در تاریخچهٔ قدیمی این مخزن عمومی وجود داشته است؛ نادیده‌گرفتن `private/` آن تاریخچه را حذف نمی‌کند. مالک باید پیش از انتشار نهایی، مواجههٔ قبلی را بررسی و دربارهٔ پاک‌سازی تاریخچه و تعویض اسرار احتمالی تصمیم بگیرد. هیچ کلید خصوصی جدیدی در این تغییرات افزوده نشده است.
 
-## اشتراک نسخهٔ ۸۲
-
-- کدهای نسخهٔ ۸۰ در ۸۱ **معتبر نیستند**؛ برای ۸۱ کد تازهٔ `AV81` صادر می‌شود.
-- ابزار صدور خصوصی مالک **در این مخزن عمومی نیست** (بخش `private/` در `.gitignore` است).
-  برای ساخت ابزار خصوصی، راهنمای `docs/SECURITY-fa.md` را بخوانید.
-- قیمت‌ها و متن «نحوهٔ خرید» بدون تغییر از نسخهٔ ۸۰ حفظ شده‌اند مگر اینکه مالک تغییر دهد.
-
-## ساخت محلی / CI
-
-- HTML: بدون بیلد؛ کافی است فایل را در مرورگر باز کنید.
-- APK و EXE فقط در GitHub Actions ساخته می‌شوند (SDK/رانر لازم است).
-- برای فعال‌سازی Pages: در GitHub به `Settings → Pages` بروید و Source را
-  `GitHub Actions` بگذارید؛ workflow ‏`pages.yml`‏ منتشر می‌کند.
-
-## مستندات
-
-- `docs/SETUP-fa.md` — راه‌اندازی و ساخت
-- `docs/MIGRATION-fa.md` — مهاجرت داده از ۱۳/۸۰ به ۸۱
-- `docs/SECURITY-fa.md` — امنیت، کلیدها و امضا
-- `docs/BUILD-81-fa.md` — گزارش ساخت نسخهٔ ۸۲ و محدودیت‌ها
-
-## هش‌ها
-
-پس از ساخت، فایل `SHA256SUMS-82.0.0.0` در Release منتشر می‌شود.
-قبل از اجرا، هش فایل را بررسی کنید.
+Backend واقعی، بازنویسی کامل برنامه، آزمون دستگاه واقعی، تأیید Defender/SmartScreen و بررسی مستقل چندمدلی انجام نشده‌اند. مستندات نسخهٔ ۸۱ گزارش تاریخی‌اند، نه گواهی صحت نسخهٔ ۸۲.

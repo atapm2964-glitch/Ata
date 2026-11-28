@@ -23,6 +23,9 @@ obj/
 *.pdb
 *.log
 
+# Local verification tools and temporary downloads
+.cache/
+
 # Node (if added later)
 node_modules/
 
