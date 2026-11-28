@@ -41,6 +41,22 @@ try{
  assert.equal(await p.evaluate(()=>proAccess()),false);checks.push('revocation observed without trusting local clock/code');
  mkdirSync(resolve(root,'.cache'),{recursive:true});await p.screenshot({path:resolve(root,'.cache/server82-mobile.png'),fullPage:true});
  await p.setViewportSize({width:1440,height:1000});await p.screenshot({path:resolve(root,'.cache/server82-desktop.png')});
+ // Simulate another tab replacing the shared session with an identically named account.
+ // Name comparison alone must not let the old tab load that account's backup.
+ await context.setOffline(true);
+ assert.equal(await p.evaluate(()=>proAccess()),false);
+ await context.setOffline(false);
+ checks.push('offline entitlement fails closed');
+ const switched=await context.request.post(base+'/api/v1/auth/register',{headers:{origin:base},data:{username:'other_'+Date.now(),password:token(),first:'سارا',last:'آزمایشی'}});
+ assert.equal(switched.status(),201);
+ assert.equal(await p.evaluate(()=>proAccess()),false);
+ await p.locator('#cloud-load').click();
+ await p.waitForFunction(()=>document.getElementById('cloud-status')?.textContent.includes('حساب در برگهٔ دیگری'));
+ checks.push('stale tab cannot read another account backup even with identical names');
+ await p.reload();await p.waitForFunction(()=>document.documentElement.style.visibility==='visible');
+ assert.equal(await p.locator('#wiz-input').count(),0);
+ assert.ok((await p.locator('#cloud-status').textContent()).includes('متعلق به حساب دیگری'));
+ checks.push('different local owner is blocked without deleting existing study data');
  assert.equal(errors.length,0,errors.join('\n'));store.close();
  writeFileSync(resolve(root,'docs/BROWSER-SERVER82.json'),JSON.stringify({passed:true,html_sha256:createHash('sha256').update(readFileSync(resolve(root,'web/AtaVision-82.0.0.0-Offline.html'))).digest('hex'),browser:'Chromium simulation, not Android/Windows hardware',checks,pageErrors:errors,screenWidths:[390,1440]},null,2)+'\n');
  console.log('PASS browser:',checks.join('; '));

@@ -17,6 +17,13 @@ export async function cloudRoutes(app: FastifyInstance, options: CloudOptions) {
   };
   // All state changes require same-origin requests; authenticated ones also need CSRF.
   app.addHook('preHandler', async (r, reply) => {
+    // A tab opened by account A must not read B's backup after another tab logs in.
+    // This is an additional consistency guard, not a substitute for session auth/CSRF.
+    if (r.url.startsWith('/api/') && r.headers['x-account-username'] !== undefined) {
+      const current = identify(r);
+      if (!current) return reply.code(401).send({error:'Authentication required'});
+      if (r.headers['x-account-username'] !== current.username) return reply.code(403).send({error:'Account changed'});
+    }
     if (!['POST','PUT','DELETE','PATCH'].includes(r.method) || !r.url.startsWith('/api/')) return;
     const origin = r.headers.origin;
     const expected = options.publicOrigin ?? `${r.protocol}://${r.host}`;

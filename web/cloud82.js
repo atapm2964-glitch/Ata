@@ -11,8 +11,9 @@
  let me=null,revision=null,busy=false,status={active:false,reason:'missing'};
  const failClosed=()=>{status={active:false,reason:'clock'};return status;};
  async function request(path,method='GET',body){
-  const r=await fetch('/api/v1/'+path,{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(30000),headers:{...(body?{'Content-Type':'application/json'}:{}),...(me?{'X-CSRF-Token':me.csrf}:{})},...(body?{body:JSON.stringify(body)}:{})});
+  const r=await fetch('/api/v1/'+path,{method,credentials:'same-origin',cache:'no-store',signal:AbortSignal.timeout(30000),headers:{...(body?{'Content-Type':'application/json'}:{}),...(me?{'X-CSRF-Token':me.csrf,'X-Account-Username':me.username}:{})},...(body?{body:JSON.stringify(body)}:{})});
   if(r.status===401){failClosed();throw Error('نشست پایان یافته؛ از صفحهٔ اصلی دوباره وارد شوید.');}
+  if(r.status===403){const error=await r.json().catch(()=>({}));if(error.error==='Account changed'){failClosed();throw Error('حساب در برگهٔ دیگری تغییر کرده است؛ این صفحه را ببندید و از صفحهٔ ورود ادامه دهید.');}}
   if(r.status===409)throw Error('تعارض نسخه: ابتدا پشتیبان تازهٔ سرور را دریافت و جداگانه ذخیره کنید. اطلاعات بازنویسی نشد.');
   if(r.status===413)throw Error('پشتیبان بزرگ‌تر از سقف سرور است؛ آن را به‌صورت فایل محلی نگه دارید.');
   if(!r.ok)throw Error('درخواست سرور انجام نشد ('+r.status+').');
@@ -82,5 +83,12 @@
   if(!confirm('پیشرفت تازه فقط در صورت ذخیرهٔ دستی روی سرور باقی می‌ماند. خارج شوید؟'))return;
   await request('auth/logout','POST',{});failClosed();location.replace('/');
  });
- setInterval(async()=>{await proStatus();proRefreshAnalysisIcon(status);},60000);
+ const refresh=async()=>{await proStatus();proRefreshAnalysisIcon(status);};
+ window.addEventListener('offline',()=>{failClosed();proRefreshAnalysisIcon(status);message('اتصال قطع است؛ اشتراک تأیید نشده و ذخیره روی سرور ممکن نیست. دادهٔ محلی حفظ شد.');});
+ window.addEventListener('online',refresh);
+ // Do not restore a cached authenticated screen after logout or an account switch.
+ window.addEventListener('pagehide',()=>{failClosed();document.documentElement.style.visibility='hidden';});
+ window.addEventListener('pageshow',event=>{if(event.persisted)location.reload();});
+ document.addEventListener('visibilitychange',()=>{if(document.hidden){failClosed();proRefreshAnalysisIcon(status);}else refresh();});
+ setInterval(refresh,60000);
 })().catch(()=>{console.error('Server connection initialization failed');});

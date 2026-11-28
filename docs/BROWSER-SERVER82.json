@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "html_sha256": "a99e1e34cc1299c4e6ac6ed288c75f0b6324f55bc703b89a735a23c56a4aafa6",
+  "html_sha256": "535e3b0160ddcaedda57667e28ef02db2faad076a22f0b7212055e5bf895407d",
   "browser": "Chromium simulation, not Android/Windows hardware",
   "checks": [
     "registration, cookie session and complete app load",
@@ -9,7 +9,10 @@
     "real routine initialization and complete backup creation",
     "UI full-backup save to persistent server",
     "UI full-backup restore with hash and schema validation",
-    "revocation observed without trusting local clock/code"
+    "revocation observed without trusting local clock/code",
+    "offline entitlement fails closed",
+    "stale tab cannot read another account backup even with identical names",
+    "different local owner is blocked without deleting existing study data"
   ],
   "pageErrors": [],
   "screenWidths": [

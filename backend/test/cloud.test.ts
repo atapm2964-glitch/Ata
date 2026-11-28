@@ -24,6 +24,13 @@ test('persistent account session, CSRF, isolation, CAS backup, single-use code a
  const remote=await app.inject({url:'/api/v1/backup',headers:{cookie:a.cookie}});
  assert.equal(remote.json().sha256,digest(remote.json().body));
  assert.equal((await app.inject({url:'/api/v1/backup',headers:{cookie:b.cookie}})).json().body,null);
+ // A stale tab from A must not consume B's session after a cross-tab login.
+ for(const url of ['/api/v1/backup','/api/v1/license','/api/v1/auth/me']) {
+  const stale=await app.inject({url,headers:{cookie:b.cookie,'x-account-username':'user_a'}});
+  assert.equal(stale.statusCode,403);assert.equal(stale.json().error,'Account changed');
+ }
+ assert.equal((await app.inject({url:'/api/v1/backup',headers:{cookie:a.cookie,'x-account-username':'user_a'}})).statusCode,200);
+ assert.equal((await app.inject({url:'/api/v1/backup',headers:{'x-account-username':'user_a'}})).statusCode,401);
  assert.equal((await app.inject({url:'/api/v1/auth/me',headers:{cookie:a.cookie}})).json().password,undefined);
  const code='AV82.'+token(),u=store.user('user_a')!,now=Date.now();
  store.db.prepare('INSERT INTO codes(hash,user_id,issued,expires,months) VALUES(?,?,?,?,?)').run(digest(code),u.id,now,calendarExpiry(now,1),1);
