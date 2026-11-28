@@ -1,0 +1,11 @@
+{
+  "input_sha256": "61ba80dd7b7c5a287a7f05db8198e31cb7f14647a0a2fb4ca6015ab22f76ce95",
+  "output_sha256": "5616ff2c9ed07f094c55e1b68c12ff5d069a0784714b6ea24f0f426bdb0fc63c",
+  "mode": "standalone, original local storage and backup behavior; no mandatory server",
+  "physics_data_unchanged": true,
+  "art_previews_unchanged": true,
+  "purchase_text_unchanged": true,
+  "inherited_license_verifier_unchanged": true,
+  "license_policy": "Inherited v80 verifier/keys and storage retained provisionally; no new issuance or transfer policy decided",
+  "native_installation_verified": false
+}

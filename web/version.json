@@ -1,14 +1,13 @@
 {
   "app": "AtaVision",
-  "version": "82.0.0.0",
-  "channel": "standalone-recovery-candidate",
-  "notesFa": "HTML مستقل بر مبنای نسخه ۸۰ تأییدشده؛ بدون ورود اجباری سرور. نسخه سروری جداست. خرابی نصب APK گزارش شده؛ سازگاری ارتقا از ۸۰ و آزمون دستگاه واقعی هنوز تأیید نشده است.",
+  "version": "80.8.8",
+  "channel": "standalone-delivery",
+  "notesFa": "نسخه مستقل ۸۰.۸.۸ بر مبنای تأییدشده نسخه ۸۰؛ سرور اجباری نیست. حفظ روتین، پشتیبان کامل، بانک علمی، ۸۸ پیش‌نمایش و اشتراک موروثی. سازگاری امضای ارتقا از APK نصب‌شده و دستگاه واقعی تأیید نشده است.",
   "installationVerifiedOnUserDevice": false,
   "downloads": {
-    "html": "AtaVision-82.0.0.0-Offline.html",
-    "serverHtml": "AtaVision-82.0.0.0-Server.html",
-    "android": "AtaVision-82.0.0.0-Android.apk",
-    "windowsPortable": "AtaVision-82.0.0.0-Windows-Portable-x64.exe",
-    "windowsSetup": "AtaVision-82.0.0.0-Windows-Setup-x64.exe"
+    "html": "AtaVision-80.8.8-Offline.html",
+    "android": "AtaVision-80.8.8-Android.apk",
+    "windowsPortable": "AtaVision-80.8.8-Windows-Portable-x64.exe",
+    "windowsSetup": "AtaVision-80.8.8-Windows-Setup-x64.exe"
   }
 }

@@ -4,7 +4,7 @@ import {pathToFileURL} from 'node:url';
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
-const root=resolve(import.meta.dirname,'..'),file=resolve(root,'web/AtaVision-82.0.0.0-Offline.html');
+const root=resolve(import.meta.dirname,'..'),file=resolve(root,process.env.TARGET_HTML??'web/AtaVision-82.0.0.0-Offline.html');
 const errors=[],network=[],checks=[];let browser;
 try {
  browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),args:JSON.parse(process.env.CHROMIUM_ARGS_JSON??'["--no-sandbox"]')});
@@ -42,6 +42,6 @@ try {
  assert.equal(await p.evaluate(()=>profile.first),'سارا');checks.push('profile persists after file reload');
  await p.evaluate(()=>go('settings'));await p.screenshot({path:resolve(root,'.cache/offline82-phone.png'),fullPage:true});
  assert.deepEqual(network,[]);assert.deepEqual(errors,[]);
- writeFileSync(resolve(root,'docs/BROWSER-OFFLINE82.json'),JSON.stringify({passed:true,html_sha256:createHash('sha256').update(readFileSync(file)).digest('hex'),scope:'Chromium file:// mobile viewport with networking disabled; not a real Android file viewer or APK installation',checks,httpRequests:network,pageErrors:errors,screenWidth:390},null,2)+'\n');
+ writeFileSync(resolve(root,process.env.BROWSER_REPORT??'docs/BROWSER-OFFLINE82.json'),JSON.stringify({passed:true,html_sha256:createHash('sha256').update(readFileSync(file)).digest('hex'),scope:'Chromium file:// mobile viewport with networking disabled; not a real Android file viewer or APK installation',checks,httpRequests:network,pageErrors:errors,screenWidth:390},null,2)+'\n');
  console.log('PASS standalone file:',checks.join('; '));
 } finally {await browser?.close();}

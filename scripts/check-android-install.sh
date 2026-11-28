@@ -2,7 +2,7 @@
 # Ephemeral blank emulator only. Never run against a user's existing device.
 set -euo pipefail
 mkdir -p evidence
-apk=android/app/build/outputs/apk/release/app-release.apk
+apk=${APK_PATH:-android/app/build/outputs/apk/release/app-release.apk}
 package=ir.fizikland.atavision.ios27v905
 activity=ir.fizikland.atavision.MainActivity
 adb shell getprop ro.build.version.sdk > evidence/android-api.txt

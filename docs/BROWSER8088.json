@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "html_sha256": "5616ff2c9ed07f094c55e1b68c12ff5d069a0784714b6ea24f0f426bdb0fc63c",
+  "scope": "Chromium file:// mobile viewport with networking disabled; not a real Android file viewer or APK installation",
+  "checks": [
+    "file:// onboarding and dashboard with browser network disabled; no server account overlay",
+    "chapter listing and formula screen available offline",
+    "all eight palette buttons update saved settings",
+    "88 embedded art entries retained; purchase panel and inherited license gate present, not bypassed",
+    "real UI download of full JSON backup including routine without a server",
+    "UI restore of the downloaded full backup, including local profile rollback",
+    "profile persists after file reload"
+  ],
+  "httpRequests": [],
+  "pageErrors": [],
+  "screenWidth": 390
+}

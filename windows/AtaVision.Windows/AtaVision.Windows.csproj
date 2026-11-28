@@ -8,7 +8,10 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>AtaVision</AssemblyName>
     <RootNamespace>AtaVision.Windows</RootNamespace>
-    <ApplicationVersion>82.0.0.0</ApplicationVersion>
+    <ApplicationVersion>80.8.8</ApplicationVersion>
+    <Version>80.8.8</Version>
+    <AssemblyVersion>80.8.8.0</AssemblyVersion>
+    <FileVersion>80.8.8.0</FileVersion>
     <Platforms>x64</Platforms>
     <PlatformTarget>x64</PlatformTarget>
     <PublishSingleFile>true</PublishSingleFile>
@@ -21,7 +24,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource LogicalName="AtaVision.index.html" Include="..\..\web\AtaVision-82.0.0.0-Offline.html" />
+    <EmbeddedResource LogicalName="AtaVision.index.html" Include="..\..\web\AtaVision-80.8.8-Offline.html" />
   </ItemGroup>
 
 </Project>

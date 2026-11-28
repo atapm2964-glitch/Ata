@@ -26,7 +26,7 @@ internal static class Program
             "AtaVision", "WindowsDesktop", "UserData");
         Directory.CreateDirectory(userDataDir);
         var bundleDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-            "AtaVision", "WindowsDesktop", "Bundles", "82.0.0.0");
+            "AtaVision", "WindowsDesktop", "Bundles", "80.8.8");
         Directory.CreateDirectory(Path.Combine(bundleDir, "assets"));
         using (var resource = typeof(Program).Assembly.GetManifestResourceStream("AtaVision.index.html")!)
         using (var output = File.Create(Path.Combine(bundleDir, "assets", "index.html")))

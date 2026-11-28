@@ -15,11 +15,11 @@ from decimal import Decimal, getcontext
 from collections import Counter, defaultdict
 from math import asin, sin, radians, degrees, isfinite
 from itertools import combinations
-import base64, hashlib, json, re, sys
+import base64, hashlib, json, re, sys, os
 import sympy as sp
 
 ROOT=Path(__file__).resolve().parents[1]
-HTML=Path('web/AtaVision-82.0.0.0-Offline.html').resolve()
+HTML=Path(os.environ.get('TARGET_HTML','web/AtaVision-82.0.0.0-Offline.html')).resolve()
 getcontext().prec=36
 D=Decimal
 
@@ -274,5 +274,5 @@ report={'pass':True,'scope':'Only physics in the 26 included school-level chapte
  'graph_points_and_unique_choices':js_cases['graphPoints'],'formula_choice_tasks':js_cases['formulaChoices'],
  'original_question_ids_preserved':True,'art_data_identical_to_10_0':88,'live_lab_counts':labs_by_sim,
  'checks_11th_grade_sign_conventions':True,'scientific_change_log':'science-changes-9.0.5.json'}
-(ROOT/'docs/SCIENCE82-REAUDIT.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
+(ROOT/os.environ.get('SCIENCE_REPORT','docs/SCIENCE82-REAUDIT.json')).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n','utf-8')
 print('PASS 82 server-content re-audit (archived slider samples, not fresh browser execution): 1664 question slots, 936 recalculated worked answers, 208 distinct conceptual stems (728 appearances), 50 formula cards, 18 SI-derived models,',len(js_cases['samples']),'exhaustive JS slider states,',js_cases['graphPoints'],'graphs, 104 formula choices')

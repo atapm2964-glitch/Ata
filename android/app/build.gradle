@@ -10,8 +10,8 @@ android {
         applicationId "ir.fizikland.atavision.ios27v905"
         minSdk 24
         targetSdk 34
-        versionCode 82000003
-        versionName "82.0.0.0"
+        versionCode 82000004
+        versionName "80.8.8"
     }
 
     buildTypes {

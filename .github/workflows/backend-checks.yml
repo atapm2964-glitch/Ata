@@ -26,7 +26,7 @@ jobs:
         working-directory: backend
       - run: node --test scripts/local82.test.mjs
       - run: pip install sympy==1.14.0
-      - run: python3 scripts/check-v82.py && python3 scripts/check-v82.py --server
+      - run: python3 scripts/check-v82.py && python3 scripts/check-v82.py --server && python3 scripts/check-v82.py --version 80.8.8
       - run: python3 scripts/audit-server82-science.py
       - run: python3 scripts/audit-backend-science.py
       - run: npm audit --omit=dev --audit-level=high
@@ -39,6 +39,7 @@ jobs:
       - run: npx playwright-core install --with-deps chromium
         working-directory: backend
       - run: node scripts/browser-offline82.mjs
+      - run: TARGET_HTML=web/AtaVision-80.8.8-Offline.html BROWSER_REPORT=docs/BROWSER8088.json node scripts/browser-offline82.mjs
       - run: node scripts/browser-server82.mjs
       - uses: actions/upload-artifact@v4
         if: always()
