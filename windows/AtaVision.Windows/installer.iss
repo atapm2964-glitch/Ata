@@ -14,6 +14,7 @@ AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 DefaultDirName={localappdata}\AtaVision
 DisableProgramGroupPage=yes
+OutputDir=..\..\Output
 OutputBaseFilename=AtaVision-82.0.0.0-Windows-Setup-x64
 Compression=lzma2
 SolidCompression=yes
@@ -23,12 +24,10 @@ ArchitecturesAllowed=x64
 PrivilegesRequired=lowest
 
 [Languages]
-Name: "fa"; MessagesFile: "compiler:Languages\Arabic.isl"
+Name: "fa"; MessagesFile: "compiler:Default.isl"
 
 [Files]
-Source: "publish\AtaVision.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "publish\*.dll"; DestDir: "{app}"; Flags: ignoreversion
-Source: "publish\assets\*"; DestDir: "{app}\assets"; Flags: ignoreversion recursubdirs
+Source: "..\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\AtaVision"; Filename: "{app}\{#MyAppExeName}"

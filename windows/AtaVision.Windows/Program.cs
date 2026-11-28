@@ -25,6 +25,12 @@ internal static class Program
             Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
             "AtaVision", "WindowsDesktop", "UserData");
         Directory.CreateDirectory(userDataDir);
+        var bundleDir = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+            "AtaVision", "WindowsDesktop", "Bundles", "82.0.0.0");
+        Directory.CreateDirectory(Path.Combine(bundleDir, "assets"));
+        using (var resource = typeof(Program).Assembly.GetManifestResourceStream("AtaVision.index.html")!)
+        using (var output = File.Create(Path.Combine(bundleDir, "assets", "index.html")))
+            resource.CopyTo(output);
 
         using var form = new Form
         {
@@ -41,7 +47,7 @@ internal static class Program
             var env = await CoreWebView2Environment.CreateAsync(null, userDataDir);
             await webView.EnsureCoreWebView2Async(env);
             webView.CoreWebView2.SetVirtualHostNameToFolderMapping(
-                VirtualHost, assetsDir, CoreHostMappingAccessKind.Allow);
+                VirtualHost, bundleDir, CoreWebView2HostResourceAccessKind.DenyCors);
             webView.Source = new Uri(StartUrl);
         };
 
