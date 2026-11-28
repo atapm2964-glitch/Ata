@@ -19,7 +19,7 @@ const app = await buildApp({ cloud: {
   registration: process.env.ALLOW_REGISTRATION === 'true',
 } });
 // Keep request logging off: API bodies and user identifiers must not enter logs.
-await app.listen({ port, host: '0.0.0.0' });
+await app.listen({ port, host: process.env.HOST ?? '0.0.0.0' });
 let closing = false;
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.on(signal, async () => {

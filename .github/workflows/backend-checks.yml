@@ -24,6 +24,7 @@ jobs:
         working-directory: backend
       - run: npm run build && npm test
         working-directory: backend
+      - run: node --test scripts/local82.test.mjs
       - run: pip install sympy==1.14.0
       - run: python3 scripts/check-v82.py
       - run: python3 scripts/audit-server82-science.py

@@ -9,11 +9,11 @@ assert Path(args.name).name==args.name and args.name.endswith('.zip'), 'Use a ZI
 ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'.cache/deliverables';OUT.mkdir(parents=True,exist_ok=True)
 p=OUT/args.name
-paths=subprocess.check_output(['git','ls-files','backend','web/cloud82.js','web/portal.html','web/portal.js','web/AtaVision-82.0.0.0-Offline.html','web/version.json','scripts','tests','docs','.dockerignore','README.md'],cwd=ROOT,text=True).splitlines()
+paths=subprocess.check_output(['git','ls-files','backend','web/cloud82.js','web/portal.html','web/portal.js','web/AtaVision-82.0.0.0-Offline.html','web/version.json','scripts','tests','docs','.dockerignore','README.md','LOCAL-START-fa.md','Start-Local.cmd','Setup-Local.cmd','local82.sh'],cwd=ROOT,text=True).splitlines()
 # Keep historical milestone documents out of this installable package.
 docs=['docs/SERVER82-BUILD.json','docs/TEST-SUMMARY-82.json','docs/BROWSER-SERVER82.json','docs/SCIENCE82-REAUDIT.json','docs/BACKEND-SCIENCE-82.json','docs/SERVER82-MEDIA-TEST.json','docs/SERVER82-RC1-r2-fa.md','docs/SERVER82-RC1-r3-fa.md']
 paths=[s for s in paths if not s.startswith('docs/') or s in docs]
-paths=[s for s in paths if not s.startswith('scripts/') or s in ['scripts/build-server82.py','scripts/check-v82.py','scripts/audit-server82-science.py','scripts/audit-backend-science.py','scripts/browser-server82.mjs','scripts/package-server82.py','scripts/check-server82-media.mjs']]
+paths=[s for s in paths if not s.startswith('scripts/') or s in ['scripts/build-server82.py','scripts/check-v82.py','scripts/audit-server82-science.py','scripts/audit-backend-science.py','scripts/browser-server82.mjs','scripts/package-server82.py','scripts/check-server82-media.mjs','scripts/local82.mjs','scripts/local82.test.mjs']]
 manifest=[]
 with zipfile.ZipFile(p,'w',compression=zipfile.ZIP_DEFLATED) as z:
  def write(name,b):
