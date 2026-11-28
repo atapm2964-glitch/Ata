@@ -1,0 +1,39 @@
+{
+  "mode": "standalone-recovery-candidate",
+  "source_commit": "38c3fac",
+  "workflow_run": "https://github.com/atapm2964-glitch/Ata/actions/runs/46159227920",
+  "workflow_conclusion": "success",
+  "backend_and_browser_run": "https://github.com/atapm2964-glitch/Ata/actions/runs/46159227879",
+  "backend_and_browser_conclusion": "success",
+  "html_sha256": "f0d086df24bb7e4e459acd87a5bf02e282bfcbfb8caae16a1a7d2147459b58e2",
+  "drive_html_file_id": "1_H3T82eNALUKjr-iTS6B2JKSp_EYRXuO",
+  "drive_hash_verified": true,
+  "emulator_tests": [
+    {
+      "api": 24,
+      "apk_sha256": "276baddd9414050cb4b33432cd3a881d683242498b4b2d4071fcb889f7c8fb9a",
+      "fresh_install": "Success",
+      "launch": "Status: ok",
+      "process_alive_after_8_seconds": true,
+      "crash_buffer": "empty",
+      "same_artifact_reinstall": "Success"
+    },
+    {
+      "api": 35,
+      "apk_sha256": "23b9f8221cb3341b73cf2ffcfb444c519d2d37c5a1f71af4719af7df5cdb9c6d",
+      "fresh_install": "Success",
+      "launch": "Status: ok",
+      "process_alive_after_8_seconds": true,
+      "crash_buffer": "empty",
+      "same_artifact_reinstall": "Success"
+    }
+  ],
+  "limitations": [
+    "Each matrix job built its own debug-signed APK from the same source; these are different binaries.",
+    "This is installation/process smoke testing, not full Android UI or backup testing.",
+    "Real user device not tested.",
+    "Upgrade from the user's installed v80 is not verified; matching signing key is required.",
+    "Do not uninstall v80 or clear its data to test an unverified upgrade.",
+    "The cause of the earlier server-build API35 failure remains undetermined; a later pass does not prove that cause was fixed."
+  ]
+}
