@@ -1,0 +1,13 @@
+{
+  "test": "authenticated-art-responses",
+  "passed": true,
+  "count": 88,
+  "bytes": 60150112,
+  "checks": [
+    "HTTP 200",
+    "image/webp",
+    "exact original byte length",
+    "SHA-256 against verified manifest"
+  ],
+  "scope": "Fastify injection with actual art files; not a real-device or browser download test"
+}
