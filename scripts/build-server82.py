@@ -38,7 +38,7 @@ for anchor in ['const PHYSICS_DATA = ', 'const ART = Object.freeze(']:
     assert literal(s,anchor)==literal(original,anchor), 'Scientific content changed'
 oldbuy=re.search(r"const PRO_BUY_TEXT_FA='([^']+)';",original).group(1)
 assert oldbuy in s
-out=ROOT/'web/AtaVision-82.0.0.0-Offline.html'
+out=ROOT/'web/AtaVision-82.0.0.0-Server.html'
 out.write_text(s)
 report={'input_sha256':hashlib.sha256(raw).hexdigest(),'output_sha256':hashlib.sha256(out.read_bytes()).hexdigest(),
  'physics_data_unchanged':True,'art_previews_unchanged':True,'purchase_text_unchanged':True,

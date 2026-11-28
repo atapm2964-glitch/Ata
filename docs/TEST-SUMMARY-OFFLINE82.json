@@ -1,0 +1,80 @@
+{
+  "status": "standalone-release-candidate",
+  "html_sha256": "f0d086df24bb7e4e459acd87a5bf02e282bfcbfb8caae16a1a7d2147459b58e2",
+  "checks": [
+    {
+      "name": "inline_script_0_syntax",
+      "passed": true
+    },
+    {
+      "name": "inline_script_1_syntax",
+      "passed": true
+    },
+    {
+      "name": "inline_script_2_syntax",
+      "passed": true
+    },
+    {
+      "name": "inline_script_3_syntax",
+      "passed": true
+    },
+    {
+      "name": "inline_script_4_syntax",
+      "passed": true
+    },
+    {
+      "name": "inline_script_5_syntax",
+      "passed": true
+    },
+    {
+      "name": "inline_script_6_syntax",
+      "passed": true
+    },
+    {
+      "name": "inline_script_7_syntax",
+      "passed": true
+    },
+    {
+      "name": "inline_script_8_syntax",
+      "passed": true
+    },
+    {
+      "name": "inline_script_9_syntax",
+      "passed": true
+    },
+    {
+      "name": "inline_script_10_syntax",
+      "passed": true
+    },
+    {
+      "name": "v82_version",
+      "passed": true
+    },
+    {
+      "name": "rtl",
+      "passed": true
+    },
+    {
+      "name": "edition_correct",
+      "passed": true
+    },
+    {
+      "name": "privacy_matches_mode",
+      "passed": true
+    },
+    {
+      "name": "motion_accessibility",
+      "passed": true
+    },
+    {
+      "name": "contrast_accessibility",
+      "passed": true
+    }
+  ],
+  "static_passed": true,
+  "actual_android_install_tested": false,
+  "actual_windows_install_tested": false,
+  "antivirus_tested": false,
+  "independent_multi_model_review": false,
+  "zero_bug_guarantee": false
+}

@@ -59,11 +59,11 @@
       "passed": true
     },
     {
-      "name": "server_sync",
+      "name": "edition_correct",
       "passed": true
     },
     {
-      "name": "old_privacy_claim_removed",
+      "name": "privacy_matches_mode",
       "passed": true
     },
     {

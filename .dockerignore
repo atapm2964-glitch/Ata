@@ -9,7 +9,7 @@
 !backend/tsconfig.json
 !backend/art-manifest.json
 !web/
-!web/AtaVision-82.0.0.0-Offline.html
+!web/AtaVision-82.0.0.0-Server.html
 !web/portal.html
 !web/portal.js
 !web/cloud82.js

@@ -17,7 +17,7 @@ COPY --from=build --chown=node:node /app/node_modules ./node_modules
 COPY --from=build --chown=node:node /app/dist/src ./dist/src
 COPY --from=build --chown=node:node /app/package.json ./
 COPY --from=build --chown=node:node /app/art-manifest.json ./
-COPY --chown=node:node web/AtaVision-82.0.0.0-Offline.html web/portal.html web/portal.js web/cloud82.js ./web/
+COPY --chown=node:node web/AtaVision-82.0.0.0-Server.html web/portal.html web/portal.js web/cloud82.js ./web/
 USER node
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s CMD node -e "fetch('http://127.0.0.1:3000/api/v1/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"

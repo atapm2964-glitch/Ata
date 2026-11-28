@@ -1,0 +1,47 @@
+import {chromium} from '../backend/node_modules/playwright-core/index.mjs';
+import {resolve} from 'node:path';
+import {pathToFileURL} from 'node:url';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {createHash} from 'node:crypto';
+import assert from 'node:assert/strict';
+const root=resolve(import.meta.dirname,'..'),file=resolve(root,'web/AtaVision-82.0.0.0-Offline.html');
+const errors=[],network=[],checks=[];let browser;
+try {
+ browser=await chromium.launch({headless:true,...(process.env.CHROMIUM_EXECUTABLE?{executablePath:process.env.CHROMIUM_EXECUTABLE}:{}),args:JSON.parse(process.env.CHROMIUM_ARGS_JSON??'["--no-sandbox"]')});
+ const context=await browser.newContext({viewport:{width:390,height:844},acceptDownloads:true});
+ await context.setOffline(true);
+ const p=await context.newPage();p.on('pageerror',e=>errors.push(e.message));p.on('request',r=>{if(/^https?:/.test(r.url()))network.push(r.url());});p.on('dialog',d=>d.accept());
+ await p.goto(pathToFileURL(file).href);
+ await p.locator('#wiz-input').fill('سارا');await p.locator('#wiz-next').click();
+ await p.locator('#wiz-input').fill('آزمایشی');await p.locator('#wiz-next').click();
+ await p.locator('#wiz-input').selectOption('11');await p.locator('#wiz-next').click();
+ await p.locator('#wiz-input').selectOption('علوم تجربی');await p.locator('#wiz-next').click();
+ await p.locator('#wiz-next').click();await p.locator('#wiz-next').click();
+ await p.waitForFunction(()=>window.atavisionRoute?.view==='dash');
+ assert.equal(await p.locator('#av82-cloud').count(),0);checks.push('file:// onboarding and dashboard with browser network disabled; no server account overlay');
+ await p.evaluate(()=>go('chapters'));assert.ok(await p.locator('#main').innerText());
+ await p.evaluate(()=>go('formulas'));assert.equal(await p.locator('#formula-search').count(),1);checks.push('chapter listing and formula screen available offline');
+ await p.evaluate(()=>go('settings'));assert.equal(await p.locator('.theme-swatch').count(),8);
+ const ids=await p.locator('.theme-swatch').evaluateAll(buttons=>buttons.map(b=>b.dataset.theme));
+ for(const id of ids){await p.locator('.theme-swatch[data-theme="'+id+'"]').click();assert.equal(await p.evaluate(()=>settings.theme),id);}
+ checks.push('all eight palette buttons update saved settings');
+ assert.equal(await p.evaluate(()=>Object.keys(ART).length),88);
+ assert.ok((await p.locator('#pro-section').innerText()).includes('@Atapm1390'));
+ assert.equal(await p.evaluate(()=>proAccess()),false);checks.push('88 embedded art entries retained; purchase panel and inherited license gate present, not bypassed');
+ const downloadEvent=p.waitForEvent('download');await p.locator('#export-backup').click();
+ const download=await downloadEvent;mkdirSync(resolve(root,'.cache'),{recursive:true});
+ const backupPath=resolve(root,'.cache/offline82-browser-backup.json');await download.saveAs(backupPath);
+ const backup=JSON.parse(readFileSync(backupPath,'utf8'));
+ assert.equal(backup.format,'AtaVision.FullBackup');assert.ok(backup.physics);assert.ok(backup.routine);
+ checks.push('real UI download of full JSON backup including routine without a server');
+ await p.evaluate(()=>{profile.school='temporary-browser-test';writeLocal(KEY.profile,profile);});
+ await p.locator('#backup-file').setInputFiles({name:'backup.json',mimeType:'application/json',buffer:Buffer.from(JSON.stringify(backup))});
+ await p.waitForFunction(()=>profile.school!=='temporary-browser-test');
+ checks.push('UI restore of the downloaded full backup, including local profile rollback');
+ await p.reload();await p.waitForFunction(()=>window.atavisionRoute?.view==='dash');
+ assert.equal(await p.evaluate(()=>profile.first),'سارا');checks.push('profile persists after file reload');
+ await p.evaluate(()=>go('settings'));await p.screenshot({path:resolve(root,'.cache/offline82-phone.png'),fullPage:true});
+ assert.deepEqual(network,[]);assert.deepEqual(errors,[]);
+ writeFileSync(resolve(root,'docs/BROWSER-OFFLINE82.json'),JSON.stringify({passed:true,html_sha256:createHash('sha256').update(readFileSync(file)).digest('hex'),scope:'Chromium file:// mobile viewport with networking disabled; not a real Android file viewer or APK installation',checks,httpRequests:network,pageErrors:errors,screenWidth:390},null,2)+'\n');
+ console.log('PASS standalone file:',checks.join('; '));
+} finally {await browser?.close();}

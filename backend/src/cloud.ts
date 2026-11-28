@@ -128,7 +128,7 @@ export async function cloudRoutes(app: FastifyInstance, options: CloudOptions) {
   });
   app.get('/',async (_r,reply)=>reply.type('text/html').send(await readFile(resolve(options.webDir,'portal.html'),'utf8')));
   app.get('/portal.js',async (_r,reply)=>reply.type('application/javascript').send(await readFile(resolve(options.webDir,'portal.js'),'utf8')));
-  app.get('/app',{preHandler:auth},async (_r,reply)=>reply.type('text/html').send(await readFile(resolve(options.webDir,'AtaVision-82.0.0.0-Offline.html'),'utf8')));
+  app.get('/app',{preHandler:auth},async (_r,reply)=>reply.type('text/html').send(await readFile(resolve(options.webDir,'AtaVision-82.0.0.0-Server.html'),'utf8')));
   app.get('/cloud82.js',{preHandler:auth},async (_r,reply)=>reply.type('application/javascript').send(await readFile(resolve(options.webDir,'cloud82.js'),'utf8')));
   app.addHook('onClose',()=>store.close());
 }

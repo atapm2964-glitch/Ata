@@ -59,13 +59,13 @@ try{
  checks.push('different local owner is blocked without deleting existing study data');
  const shellContext=await browser.newContext(),shell=await shellContext.newPage();
  shell.on('pageerror',e=>errors.push(e.message));
- await shell.route('https://appassets.atavision.test/assets/index.html',r=>r.fulfill({contentType:'text/html',body:readFileSync(resolve(root,'web/AtaVision-82.0.0.0-Offline.html'),'utf8')}));
+ await shell.route('https://appassets.atavision.test/assets/index.html',r=>r.fulfill({contentType:'text/html',body:readFileSync(resolve(root,'web/AtaVision-82.0.0.0-Server.html'),'utf8')}));
  await shell.goto('https://appassets.atavision.test/assets/index.html');
  await shell.getByLabel('نشانی سرور',{exact:true}).fill(base);
  await shell.getByText('بازکردن سرور',{exact:true}).click();await shell.waitForURL(base+'/');
  checks.push('Windows-origin shell can navigate to separately running localhost server (Chromium simulation only)');
  await shellContext.close();
  assert.equal(errors.length,0,errors.join('\n'));store.close();
- writeFileSync(resolve(root,'docs/BROWSER-SERVER82.json'),JSON.stringify({passed:true,html_sha256:createHash('sha256').update(readFileSync(resolve(root,'web/AtaVision-82.0.0.0-Offline.html'))).digest('hex'),browser:'Chromium simulation, not Android/Windows hardware',checks,pageErrors:errors,screenWidths:[390,1440]},null,2)+'\n');
+ writeFileSync(resolve(root,'docs/BROWSER-SERVER82.json'),JSON.stringify({passed:true,html_sha256:createHash('sha256').update(readFileSync(resolve(root,'web/AtaVision-82.0.0.0-Server.html'))).digest('hex'),browser:'Chromium simulation, not Android/Windows hardware',checks,pageErrors:errors,screenWidths:[390,1440]},null,2)+'\n');
  console.log('PASS browser:',checks.join('; '));
 }finally{if(browser)await browser.close();server.kill('SIGTERM');await new Promise(r=>server.once('exit',r));rmSync(data,{recursive:true,force:true});}
