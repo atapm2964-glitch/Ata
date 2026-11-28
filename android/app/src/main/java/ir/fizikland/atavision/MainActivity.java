@@ -55,6 +55,7 @@ public class MainActivity extends AppCompatActivity {
             @Override public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
                 Uri uri=request.getUrl();
                 if ("https".equals(uri.getScheme()) && HOST.equals(uri.getHost())) return false;
+                if ("blob".equals(uri.getScheme()) && !request.isForMainFrame()) return false;
                 // Never expose the export bridge to a remote top-level document.
                 if (request.isForMainFrame() && ("https".equals(uri.getScheme()) || "http".equals(uri.getScheme()))) {
                     try { startActivity(new Intent(Intent.ACTION_VIEW, uri)); } catch (Exception ignored) { notifyUser("مرورگر خارجی در دسترس نیست."); }
@@ -116,7 +117,7 @@ public class MainActivity extends AppCompatActivity {
             if(!pending || file==null)return;
             try {
                 if(uri==null){notifyUser("ذخیره لغو شد؛ فایل ذخیره نشده است.");return;}
-                try(FileInputStream input=new FileInputStream(file);OutputStream output=getContentResolver().openOutputStream(uri,"w")){
+                try(FileInputStream input=new FileInputStream(file);OutputStream output=getContentResolver().openOutputStream(uri,"wt")){
                     if(output==null)throw new java.io.IOException();
                     byte[] buffer=new byte[65536];int count;
                     while((count=input.read(buffer))!=-1)output.write(buffer,0,count);
