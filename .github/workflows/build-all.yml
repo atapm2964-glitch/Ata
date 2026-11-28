@@ -6,6 +6,10 @@ on:
       - "v82.*"
   workflow_dispatch:
     inputs:
+      android_install_check:
+        description: 'Only investigate Android install and launch on API 24 and 35 emulators'
+        type: boolean
+        default: false
       draft_release:
         description: 'Attach verified build outputs to an unpublished draft (not a public release)'
         type: boolean
@@ -15,7 +19,11 @@ permissions:
   contents: write
 
 jobs:
+  android-install-investigation:
+    if: inputs.android_install_check
+    uses: ./.github/workflows/android-install-check.yml
   html:
+    if: ${{ !inputs.android_install_check }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -33,6 +41,7 @@ jobs:
             SHA256SUMS-82.0.0.0
 
   android:
+    if: ${{ !inputs.android_install_check }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -70,6 +79,7 @@ jobs:
             SHA256SUMS-Android.txt
 
   windows:
+    if: ${{ !inputs.android_install_check }}
     runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
