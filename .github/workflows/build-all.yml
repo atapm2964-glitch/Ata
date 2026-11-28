@@ -48,7 +48,7 @@ jobs:
           if gradle assembleRelease --no-daemon > build.log 2>&1; then
             cat build.log
           else
-            tail -80 build.log | while IFS= read -r line; do echo "::error::$line"; done
+            python3 -c "from pathlib import Path; s=Path('build.log').read_text(); print('::error::'+s[-14000:].replace('%','%25').replace('\n','%0A').replace('\r','%0D'))"
             exit 1
           fi
       - name: Rename APK
