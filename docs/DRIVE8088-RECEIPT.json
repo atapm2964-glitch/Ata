@@ -1,0 +1,13 @@
+{
+  "version": "80.8.8",
+  "folder": "https://drive.google.com/drive/folders/1elNoEA_tUjyOR48m6IRyX93qYDKQzbZ3",
+  "sharing_permissions_changed": false,
+  "files_verified_against_drive_response": [
+    {"id":"1O2sxcKnMLmUlIRn0ZVPT1PJ6AdbNCKQz","name":"AtaVision-80.8.8-Offline.html","bytes":13633493,"sha256":"5616ff2c9ed07f094c55e1b68c12ff5d069a0784714b6ea24f0f426bdb0fc63c"},
+    {"id":"19EpG2nNfpzCaqNT5bBqjjVGqgGzV9qSX","name":"AtaVision-80.8.8-ArtPack.zip","bytes":60181734,"sha256":"1bc0419f5a31fda169235f8c40eaa8e7444ce464eb71c281bbe0c8085ea24a76"},
+    {"id":"15XCPXXFxsBNcKh5W5GpbVe5w-0n5_U3c","name":"AtaVision-80.8.8-HTML-Art-Source.zip","bytes":72317863,"sha256":"6e014e87a4986d0be7029b2c8a499ee2f4e248858471931ee6071eaef73695d9"}
+  ],
+  "native_binaries_in_drive": false,
+  "native_downloads_and_emulator_checks": "docs/DELIVERY8088.json",
+  "important": "v80 update signature and real-user-device compatibility are not verified. Keep the installed v80 and its data."
+}

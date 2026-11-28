@@ -22,7 +22,7 @@ verify(artfile);print(artfile.name,artfile.stat().st_size,checksum(artfile))
 tracked=subprocess.check_output(['git','ls-files','android','windows','tests/fixtures'],cwd=ROOT,text=True).splitlines()
 # No prebuilt outputs or keystore paths are part of the native source allowlist.
 paths=[x for x in tracked if not any(part in x.split('/') for part in ['build','publish','.gradle']) and not x.endswith(('.keystore','.jks','.pfx','.pem'))]
-paths += ['web/AtaVision-80.8.8-Offline.html','web/version.json','docs/RELEASE-80.8.8-fa.md','docs/RELEASE8088-BUILD.json','docs/TEST-SUMMARY-8088.json','docs/SCIENCE8088.json','docs/BROWSER8088.json','scripts/build-8088.py','scripts/package-8088.py','scripts/browser-offline82.mjs','scripts/check-v82.py','scripts/audit-server82-science.py','scripts/check-android-install.sh','scripts/report-android-evidence.py','backend/package.json','backend/package-lock.json','.github/workflows/build-all.yml']
+paths += ['web/AtaVision-80.8.8-Offline.html','web/version.json','docs/RELEASE-80.8.8-fa.md','docs/START-80.8.8-fa.md','docs/RELEASE8088-BUILD.json','docs/TEST-SUMMARY-8088.json','docs/SCIENCE8088.json','docs/BROWSER8088.json','scripts/build-8088.py','scripts/package-8088.py','scripts/browser-offline82.mjs','scripts/check-v82.py','scripts/audit-server82-science.py','scripts/check-android-install.sh','scripts/report-android-evidence.py','backend/package.json','backend/package-lock.json','.github/workflows/build-all.yml']
 if (ROOT/'docs/DELIVERY8088.json').exists():paths.append('docs/DELIVERY8088.json')
 package=OUT/'AtaVision-80.8.8-HTML-Art-Source.zip';manifest=[]
 with zipfile.ZipFile(package,'w') as z:

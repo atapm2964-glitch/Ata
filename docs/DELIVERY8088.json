@@ -1,0 +1,63 @@
+{
+  "version": "80.8.8",
+  "handoff": "standalone delivery; no zero-bug or physical-device certification",
+  "native_source_commit": "a0fa8666ffcb4efe2033a3a85b856092357b9bce",
+  "native_run": "https://github.com/atapm2964-glitch/Ata/actions/runs/46160769378",
+  "native_workflow_conclusion": "success",
+  "native_downloads": [
+    {
+      "name": "windows-portable-8088",
+      "bytes_zip": 76149980,
+      "sha256_zip": "49517e4811735f988c061aa76a267c84a65906d552e090c9eaff035f9c221b83",
+      "url": "https://github.com/atapm2964-glitch/Ata/actions/runs/46160769378/artifacts/15270020071"
+    },
+    {
+      "name": "apk-8088",
+      "bytes_zip": 10702500,
+      "sha256_zip": "14d12f0a61eef172769fafa73b2ee7aedbae8e57f948b4e00cf4fa0d3165f994",
+      "url": "https://github.com/atapm2964-glitch/Ata/actions/runs/46160769378/artifacts/15269545891"
+    },
+    {
+      "name": "windows-setup-8088",
+      "bytes_zip": 57049591,
+      "sha256_zip": "4de6be221e0343288ac6458f8537788a8d0b0cb326b810357ec0ba13878a1221",
+      "url": "https://github.com/atapm2964-glitch/Ata/actions/runs/46160769378/artifacts/15269327401"
+    }
+  ],
+  "android_tests_same_binary": [
+    {
+      "job": "android-install (24)",
+      "conclusion": "success",
+      "apk_sha256": "9455ababfa8ac736c8876ef35b2976b503aca71f7fac3afae0a87ca97dfdbeac",
+      "scope": "fresh emulator install, process launch, same-file reinstall; not v80 upgrade or full UI/SAF verification"
+    },
+    {
+      "job": "android-install (35)",
+      "conclusion": "success",
+      "apk_sha256": "9455ababfa8ac736c8876ef35b2976b503aca71f7fac3afae0a87ca97dfdbeac",
+      "scope": "fresh emulator install, process launch, same-file reinstall; not v80 upgrade or full UI/SAF verification"
+    }
+  ],
+  "html": {
+    "file": "AtaVision-80.8.8-Offline.html",
+    "bytes": 13633493,
+    "sha256": "5616ff2c9ed07f094c55e1b68c12ff5d069a0784714b6ea24f0f426bdb0fc63c",
+    "drive_url": "https://drive.google.com/file/d/1O2sxcKnMLmUlIRn0ZVPT1PJ6AdbNCKQz/view"
+  },
+  "art_zip": {
+    "sha256": "1bc0419f5a31fda169235f8c40eaa8e7444ce464eb71c281bbe0c8085ea24a76",
+    "drive_url": "https://drive.google.com/file/d/19EpG2nNfpzCaqNT5bBqjjVGqgGzV9qSX/view",
+    "files": 88,
+    "import_and_selected_download_browser_verified": true
+  },
+  "validation_run": "https://github.com/atapm2964-glitch/Ata/actions/runs/46160769054",
+  "validation_conclusion": "success",
+  "limitations": [
+    "v80 in-place upgrade signature not verified; do not uninstall v80 or clear its data",
+    "debug-signed APK; unsigned Windows EXE",
+    "real Android and Windows hardware, full SAF/file-picker workflows and antivirus not tested",
+    "native ZIP digest obtained from GitHub API; binaries not downloaded into this sandbox",
+    "artifact links require GitHub login and follow GitHub retention policy",
+    "inherited offline license verifier retained; new issuance policy not invented"
+  ]
+}
