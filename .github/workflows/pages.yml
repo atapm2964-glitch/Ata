@@ -28,7 +28,7 @@ jobs:
       - name: Prepare site (web/ -> _site)
         run: |
           mkdir -p _site
-          cp web/AtaVision-81.0.0.0-Offline.html _site/index.html
+          cp web/AtaVision-82.0.0.0-Offline.html _site/index.html
           cp web/version.json _site/version.json
           ls -lh _site/
       - uses: actions/configure-pages@v5

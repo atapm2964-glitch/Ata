@@ -8,7 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.webkit.WebViewAssetLoader;
 
 /**
- * AtaVision 81 Android shell.
+ * AtaVision 82 Android shell.
  * Serves the bundled offline HTML via WebViewAssetLoader at the fixed origin
  * https://appassets.androidplatform.net/assets/index.html (unchanged from v80,
  * so localStorage / IndexedDB data survives the in-place upgrade).

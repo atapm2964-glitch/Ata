@@ -1,13 +1,13 @@
 {
   "app": "AtaVision",
-  "version": "81.0.0.0",
+  "version": "82.0.0.0",
   "channel": "stable",
-  "minSupported": "80.0.0.0",
-  "notesFa": "نسخهٔ ۸۱: کد اشتراک تازهٔ AV81؛ کدهای ۸۰ معتبر نیستند. برنامه آفلاین‌اول می‌ماند.",
+  "minSupported": "81.0.0.0",
+  "notesFa": "نسخهٔ ۸۲: طراحی iOS 27 (Liquid Glass فقط روی لایهٔ عملکردی)، کنترل شفافیت کاربر، گرافیک بالا. تصاویر ۱۶K بزرگ‌نمایی‌اند، نه جزئیات اصیل.",
   "downloads": {
-    "html": "AtaVision-81.0.0.0-Offline.html",
-    "android": "AtaVision-81.0.0.0-Android.apk",
-    "windowsPortable": "AtaVision-81.0.0.0-Windows-Portable-x64.exe",
-    "windowsSetup": "AtaVision-81.0.0.0-Windows-Setup-x64.exe"
+    "html": "AtaVision-82.0.0.0-Offline.html",
+    "android": "AtaVision-82.0.0.0-Android.apk",
+    "windowsPortable": "AtaVision-82.0.0.0-Windows-Portable-x64.exe",
+    "windowsSetup": "AtaVision-82.0.0.0-Windows-Setup-x64.exe"
   }
 }

@@ -1,10 +1,10 @@
 ; AtaVision 81 — per-user Inno Setup installer (x64)
-; Builds AtaVision-81.0.0.0-Windows-Setup-x64.exe from the portable output.
+; Builds AtaVision-82.0.0.0-Windows-Setup-x64.exe from the portable output.
 ; UserData (%LOCALAPPDATA%\AtaVision\WindowsDesktop\UserData) is NOT removed
 ; on uninstall, matching v80 behaviour.
 
 #define MyAppName "AtaVision"
-#define MyAppVersion "81.0.0.0"
+#define MyAppVersion "82.0.0.0"
 #define MyAppPublisher "AtaVision"
 #define MyAppExeName "AtaVision.exe"
 
@@ -14,7 +14,7 @@ AppName={#MyAppName}
 AppVersion={#MyAppVersion}
 DefaultDirName={localappdata}\AtaVision
 DisableProgramGroupPage=yes
-OutputBaseFilename=AtaVision-81.0.0.0-Windows-Setup-x64
+OutputBaseFilename=AtaVision-82.0.0.0-Windows-Setup-x64
 Compression=lzma2
 SolidCompression=yes
 WizardStyle=modern

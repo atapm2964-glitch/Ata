@@ -4,7 +4,7 @@ using Microsoft.Web.WebView2.WinForms;
 namespace AtaVision.Windows;
 
 /// <summary>
-/// AtaVision 81 Windows shell (WebView2).
+/// AtaVision 82 Windows shell (WebView2).
 /// Serves the bundled offline HTML at the fixed virtual-host origin
 /// https://appassets.atavision.test/assets/index.html (unchanged from v80,
 /// so UserData survives the upgrade). UserData lives in

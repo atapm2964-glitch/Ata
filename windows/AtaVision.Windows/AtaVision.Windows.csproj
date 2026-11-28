@@ -8,7 +8,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>AtaVision</AssemblyName>
     <RootNamespace>AtaVision.Windows</RootNamespace>
-    <ApplicationVersion>81.0.0.0</ApplicationVersion>
+    <ApplicationVersion>82.0.0.0</ApplicationVersion>
     <Platforms>x64</Platforms>
     <PlatformTarget>x64</PlatformTarget>
     <PublishSingleFile>true</PublishSingleFile>
@@ -21,7 +21,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="..\..\web\AtaVision-81.0.0.0-Offline.html" Link="assets\index.html" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="..\..\web\AtaVision-82.0.0.0-Offline.html" Link="assets\index.html" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
 </Project>
