@@ -24,6 +24,8 @@ obj/
 *.log
 
 # Local verification tools and temporary downloads
+# Drive intake may contain private owner material; never publish automatically.
+google_drive/
 .cache/
 
 # Node (if added later)

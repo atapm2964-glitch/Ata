@@ -1,0 +1,19 @@
+{
+  "status": "intake_verified_not_final_release",
+  "source_archive_sha256": "6767ddb4fc4adadd4ae0fd3e12ab68e32bc257a2e06840944a5bf53031e8867b",
+  "source_manifest_verified_files": 147,
+  "apk_sha256": "7aaff77682cf31e2918afdc0701b5938e7cb49664cb096b05d5442a116359189",
+  "html_recovered_from_verified_apk_sha256": "61ba80dd7b7c5a287a7f05db8198e31cb7f14647a0a2fb4ca6015ab22f76ce95",
+  "direct_html_download_rejected": true,
+  "direct_html_download_sha256": "29379a05859a1e8f975388ffd51e25b31d7e407e6f5f5150413f9aa409ce5c82",
+  "art_zip_sha256": "d2ebde3bf44eaf116132c25bece8e8319979188d399448775068aa51bfe1fa0f",
+  "webp_image_header_counts": {
+    "15360x9600": 88
+  },
+  "image_pixels_fully_decoded": false,
+  "native_image_detail_proven": false,
+  "backend_implemented": false,
+  "scientific_audit_rerun": false,
+  "hardware_tested": false,
+  "production_deployed": false
+}
