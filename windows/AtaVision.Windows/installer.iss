@@ -27,7 +27,7 @@ PrivilegesRequired=lowest
 Name: "fa"; MessagesFile: "compiler:Default.isl"
 
 [Files]
-Source: "..\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursubdirs createallsubdirs
+Source: "..\publish\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
 [Icons]
 Name: "{autoprograms}\AtaVision"; Filename: "{app}\{#MyAppExeName}"
