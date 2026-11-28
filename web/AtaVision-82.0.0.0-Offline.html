@@ -11113,10 +11113,11 @@ async function importAnyBackupFile(file){
   return serverProStatus();
  };
  if(location.protocol==='file:' || location.hostname==='appassets.androidplatform.net' || location.hostname==='appassets.atavision.test'){
-  panel.open=true;panel.querySelector('#cloud-account').textContent='نسخهٔ سرورمحور: نشانی HTTPS سرور خود را باز کنید. دادهٔ قدیمی روی همین دستگاه باقی می‌ماند؛ پیش از مهاجرت پشتیبان کامل بگیرید.';
+  const localDesktop=location.hostname==='appassets.atavision.test';
+  panel.open=true;panel.querySelector('#cloud-account').textContent=localDesktop?'سرور محلی را جداگانه اجرا و http://localhost:3000 را وارد کنید، یا نشانی HTTPS سرورتان را بدهید. این EXE خودش سرور را اجرا نمی‌کند. پیش از مهاجرت از دادهٔ قدیمی پشتیبان کامل بگیرید.':'نسخهٔ سرورمحور: نشانی HTTPS سرور خود را باز کنید. localhost کامپیوتر از گوشی در دسترس نیست. دادهٔ قدیمی روی همین دستگاه باقی می‌ماند؛ پیش از مهاجرت پشتیبان کامل بگیرید.';
   for(const b of panel.querySelectorAll('button'))b.disabled=true;
-  const input=document.createElement('input');input.type='url';input.placeholder='https://your-server.example';input.setAttribute('aria-label','نشانی سرور');input.dir='ltr';
-  const go=document.createElement('button');go.textContent='بازکردن سرور';go.onclick=()=>{try{const u=new URL(input.value);if(u.protocol!=='https:'||u.username||u.password)throw Error();location.assign(u.origin+'/');}catch{message('نشانی HTTPS معتبر وارد کنید.');}};
+  const input=document.createElement('input');input.type='url';input.placeholder=localDesktop?'http://localhost:3000':'https://your-server.example';input.setAttribute('aria-label','نشانی سرور');input.dir='ltr';
+  const go=document.createElement('button');go.textContent='بازکردن سرور';go.onclick=()=>{try{const u=new URL(input.value);const localAllowed=localDesktop&&u.protocol==='http:'&&u.hostname==='localhost';if((u.protocol!=='https:'&&!localAllowed)||u.username||u.password)throw Error();location.assign(u.origin+'/');}catch{message(localDesktop?'نشانی HTTPS یا http://localhost با پورت سرور محلی وارد کنید.':'نشانی HTTPS معتبر وارد کنید.');}};
   panel.append(input,go);reveal();return;
  }
  try{

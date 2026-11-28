@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "html_sha256": "535e3b0160ddcaedda57667e28ef02db2faad076a22f0b7212055e5bf895407d",
+  "html_sha256": "1fcf30a21448e403b218ee4a0e1bcd5fd270263e3ef61a8b4774e490c8f1839a",
   "browser": "Chromium simulation, not Android/Windows hardware",
   "checks": [
     "registration, cookie session and complete app load",
@@ -12,7 +12,8 @@
     "revocation observed without trusting local clock/code",
     "offline entitlement fails closed",
     "stale tab cannot read another account backup even with identical names",
-    "different local owner is blocked without deleting existing study data"
+    "different local owner is blocked without deleting existing study data",
+    "Windows-origin shell can navigate to separately running localhost server (Chromium simulation only)"
   ],
   "pageErrors": [],
   "screenWidths": [

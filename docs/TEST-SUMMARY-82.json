@@ -1,6 +1,6 @@
 {
   "status": "server-release-candidate",
-  "html_sha256": "535e3b0160ddcaedda57667e28ef02db2faad076a22f0b7212055e5bf895407d",
+  "html_sha256": "1fcf30a21448e403b218ee4a0e1bcd5fd270263e3ef61a8b4774e490c8f1839a",
   "checks": [
     {
       "name": "inline_script_0_syntax",

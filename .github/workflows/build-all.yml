@@ -60,11 +60,14 @@ jobs:
         run: |
           find android -name "*.apk" -exec ls -lh {} \;
           cp android/app/build/outputs/apk/release/app-release.apk AtaVision-82.0.0.0-Android.apk
-          sha256sum AtaVision-82.0.0.0-Android.apk
+          sha256sum AtaVision-82.0.0.0-Android.apk > SHA256SUMS-Android.txt
+          cat SHA256SUMS-Android.txt
       - uses: actions/upload-artifact@v4
         with:
           name: apk-82
-          path: AtaVision-82.0.0.0-Android.apk
+          path: |
+            AtaVision-82.0.0.0-Android.apk
+            SHA256SUMS-Android.txt
 
   windows:
     runs-on: windows-latest
@@ -88,12 +91,25 @@ jobs:
             $lines | Select-Object -First 8 | ForEach-Object { Write-Output "::error::$_" }
             exit 1
           }
+      - name: Hash Windows binaries
+        shell: pwsh
+        run: |
+          $portable = Get-FileHash AtaVision-82.0.0.0-Windows-Portable-x64.exe -Algorithm SHA256
+          "$($portable.Hash.ToLower())  AtaVision-82.0.0.0-Windows-Portable-x64.exe" | Set-Content SHA256SUMS-Portable.txt
+          $setup = Get-FileHash Output/AtaVision-82.0.0.0-Windows-Setup-x64.exe -Algorithm SHA256
+          "$($setup.Hash.ToLower())  AtaVision-82.0.0.0-Windows-Setup-x64.exe" | Set-Content SHA256SUMS-Setup.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: windows-82
+          name: windows-portable-82
           path: |
             AtaVision-82.0.0.0-Windows-Portable-x64.exe
+            SHA256SUMS-Portable.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-setup-82
+          path: |
             Output/*.exe
+            SHA256SUMS-Setup.txt
 
   release:
     needs: [html, android, windows]
