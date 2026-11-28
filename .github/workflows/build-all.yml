@@ -78,7 +78,9 @@ jobs:
         run: |
           & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" windows/AtaVision.Windows/installer.iss *> installer.log
           if ($LASTEXITCODE -ne 0) {
-            Get-Content installer.log | ForEach-Object { Write-Output "::error::$_" }
+            $lines = @(Get-Content installer.log)
+            [array]::Reverse($lines)
+            $lines | Select-Object -First 8 | ForEach-Object { Write-Output "::error::$_" }
             exit 1
           }
       - uses: actions/upload-artifact@v4

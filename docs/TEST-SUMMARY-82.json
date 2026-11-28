@@ -1,0 +1,89 @@
+{
+  "version": "82.0.0.0",
+  "status": "preview",
+  "html_sha256": "13b06593705902ad3055644b4e5074b1a157256460c96d573ad99c10ee5fbc67",
+  "checks": [
+    {
+      "name": "inline_script_0_syntax",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "inline_script_1_syntax",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "inline_script_2_syntax",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "inline_script_3_syntax",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "inline_script_4_syntax",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "inline_script_5_syntax",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "inline_script_6_syntax",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "inline_script_7_syntax",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "inline_script_8_syntax",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "inline_script_9_syntax",
+      "passed": true,
+      "error": null
+    },
+    {
+      "name": "version_metadata",
+      "passed": true
+    },
+    {
+      "name": "rtl",
+      "passed": true
+    },
+    {
+      "name": "functional_selectors",
+      "passed": true
+    },
+    {
+      "name": "transparency_connected",
+      "passed": true
+    },
+    {
+      "name": "reduced_motion",
+      "passed": true
+    },
+    {
+      "name": "high_contrast",
+      "passed": true
+    }
+  ],
+  "static_passed": true,
+  "browser_runtime_tested": false,
+  "actual_android_install_tested": false,
+  "actual_windows_install_tested": false,
+  "antivirus_tested": false,
+  "v80_feature_parity_verified": false,
+  "all_images_16k": false,
+  "independent_multi_model_review": false
+}

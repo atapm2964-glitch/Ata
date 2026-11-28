@@ -1,9 +1,8 @@
 {
   "app": "AtaVision",
   "version": "82.0.0.0",
-  "channel": "stable",
-  "minSupported": "81.0.0.0",
-  "notesFa": "نسخهٔ ۸۲: طراحی iOS 27 (Liquid Glass فقط روی لایهٔ عملکردی)، کنترل شفافیت کاربر، گرافیک بالا. تصاویر ۱۶K بزرگ‌نمایی‌اند، نه جزئیات اصیل.",
+  "channel": "preview",
+  "notesFa": "پیش‌نمایش ۸۲؛ برابری قابلیت‌ها با ۸۰، ارتقای درجا و تصاویر ۱۶K تأیید نشده‌اند.",
   "downloads": {
     "html": "AtaVision-82.0.0.0-Offline.html",
     "android": "AtaVision-82.0.0.0-Android.apk",
