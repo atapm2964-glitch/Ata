@@ -1401,20 +1401,21 @@ body.save-power .ios-toolbar > button:hover,body.save-power .ios-nav-back:hover 
   --av-glass-edge:rgba(20,30,50,.28);
   --av-glass-highlight:rgba(255,255,255,.55);
   --av-glass-tint:rgba(255,255,255,.14);
-  --av-transparency:1;
+  --av-transparency:.88;
 }
-[data-av-transparency="clear"]{--av-transparency:.55}
-[data-av-transparency="tinted"]{--av-transparency:1.35}
+[data-av-transparency="clear"]{--av-transparency:.68}
+[data-av-transparency="tinted"]{--av-transparency:.98}
 /* Functional layer: dock / nav / toolbars / sheets get glass */
-.dock,.app-dock,.tab-bar,.toolbar,.nav-bar,.sheet,.popover,.modal{
-  background:linear-gradient(160deg,rgba(255,255,255,.22),rgba(255,255,255,.08));
+.glass-dock,.ios-toolbar,.dock-menu,.av82-appearance{
+  background:color-mix(in srgb,var(--surface,#fff) calc(var(--av-transparency) * 100%),transparent);
+  color:var(--ink,#18263a);
   -webkit-backdrop-filter:blur(22px) saturate(1.6);
   backdrop-filter:blur(22px) saturate(1.6);
   border:1px solid var(--av-glass-edge);
   box-shadow:inset 0 1px 0 var(--av-glass-highlight),0 12px 32px rgba(20,40,80,.16);
 }
 /* Content layer: solid, readable — no glass */
-.card,.list,.cell,.chapter,.quiz,.result,.panel-content{
+.chapter-card,.panel.stat{
   background:var(--surface,#fff);
   -webkit-backdrop-filter:none;
   backdrop-filter:none;
@@ -1425,18 +1426,18 @@ body.save-power .ios-toolbar > button:hover,body.save-power .ios-nav-back:hover 
 }
 /* High graphics: depth + refraction feel (disabled with reduced motion) */
 @media (prefers-reduced-motion:no-preference){
-  .dock,.tab-bar,.toolbar{transition:transform .25s ease,box-shadow .25s ease}
-  .dock:hover,.tab-bar:hover{transform:translateY(-1px)}
+  .glass-dock,.ios-toolbar{transition:transform .25s ease,box-shadow .25s ease}
+  .glass-dock:hover{transform:translateY(-1px)}
 }
 /* Accessibility overrides — must win over slider */
 @media (prefers-reduced-transparency:reduce){
-  .dock,.tab-bar,.toolbar,.sheet,.popover,.modal{-webkit-backdrop-filter:none;backdrop-filter:none;background:Canvas}
+  .glass-dock,.ios-toolbar,.dock-menu,.av82-appearance{-webkit-backdrop-filter:none;backdrop-filter:none;background:Canvas}
 }
 @media (forced-colors:active){
-  .dock,.tab-bar,.toolbar,.sheet,.popover,.modal{background:Canvas;border:1px solid CanvasText;box-shadow:none}
+  .glass-dock,.ios-toolbar,.dock-menu,.av82-appearance{background:Canvas;border:1px solid CanvasText;box-shadow:none}
 }
 @media (prefers-contrast:more){
-  .dock,.tab-bar,.toolbar{border-color:CanvasText}
+  .glass-dock,.ios-toolbar{border-color:CanvasText}
 }
 /* 16K media: high-quality rendering, no fake detail claim */
 img{image-rendering:auto}
@@ -9648,11 +9649,11 @@ window.ATA_QUOTES = window.ATA_QUOTE_DATA.entries;
   function apply(v){root.setAttribute('data-av-transparency',v);try{localStorage.setItem('ata-transparency',v)}catch(e){}}
   try{var saved=localStorage.getItem('ata-transparency');if(saved)apply(saved)}catch(e){}
   document.addEventListener('DOMContentLoaded',function(){
-    var host=document.querySelector('[data-settings],.settings,#settings');
-    if(!host)return;
-    var wrap=document.createElement('div');
-    wrap.style.cssText='margin:12px 0;padding:10px 14px;border:1px solid rgba(73,99,144,.2);border-radius:14px';
-    wrap.innerHTML='<label style="font-weight:700;font-size:.9rem">شفافیت شیشه (iOS 27)<select id="av-transparency" style="margin-inline-start:8px;min-height:40px;border-radius:10px;padding:6px 10px"><option value="clear">شفاف</option><option value="regular" selected>معمولی</option><option value="tinted">تیره</option></select></label>';
+    var host=document.body;
+    var wrap=document.createElement('details');
+    wrap.className='av82-appearance';
+    wrap.style.cssText='position:fixed;top:env(safe-area-inset-top,0px);inset-inline-end:12px;z-index:9999;max-width:calc(100vw - 24px);padding:8px 12px;border-radius:16px;font:inherit';
+    wrap.innerHTML='<summary style="cursor:pointer;min-height:44px;display:flex;align-items:center">نمای شیشه‌ای · ۸۲</summary><label style="font-weight:700;font-size:.9rem">شفافیت شیشه (iOS 27)<select id="av-transparency" style="margin-inline-start:8px;min-height:40px;border-radius:10px;padding:6px 10px"><option value="clear">شفاف</option><option value="regular" selected>معمولی</option><option value="tinted">تیره</option></select></label>';
     host.appendChild(wrap);
     var sel=wrap.querySelector('#av-transparency');
     try{var s=localStorage.getItem('ata-transparency');if(s)sel.value=s}catch(e){}

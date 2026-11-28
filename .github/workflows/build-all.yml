@@ -44,7 +44,13 @@ jobs:
           cp web/AtaVision-82.0.0.0-Offline.html android/app/src/main/assets/index.html
       - name: Build release APK (debug-signed in CI)
         working-directory: android
-        run: gradle assembleRelease --no-daemon
+        run: |
+          if gradle assembleRelease --no-daemon > build.log 2>&1; then
+            cat build.log
+          else
+            tail -80 build.log | while IFS= read -r line; do echo "::error::$line"; done
+            exit 1
+          fi
       - name: Rename APK
         run: |
           find android -name "*.apk" -exec ls -lh {} \;
@@ -70,8 +76,11 @@ jobs:
           Get-FileHash AtaVision-82.0.0.0-Windows-Portable-x64.exe -Algorithm SHA256
       - name: Build installer (Inno Setup)
         run: |
-          choco install innosetup --yes --no-progress
-          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" windows/AtaVision.Windows/installer.iss
+          & "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" windows/AtaVision.Windows/installer.iss *> installer.log
+          if ($LASTEXITCODE -ne 0) {
+            Get-Content installer.log | ForEach-Object { Write-Output "::error::$_" }
+            exit 1
+          }
       - uses: actions/upload-artifact@v4
         with:
           name: windows-82
