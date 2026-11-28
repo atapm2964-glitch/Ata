@@ -1,8 +1,9 @@
 import Fastify from 'fastify';
 import rateLimit from '@fastify/rate-limit';
+import { cloudRoutes, type CloudOptions } from './cloud.js';
 import { compute, models, type ModelName } from './physics.js';
 
-export async function buildApp(options: { rateLimitMax?: number; logger?: boolean } = {}) {
+export async function buildApp(options: { rateLimitMax?: number; logger?: boolean; cloud?: CloudOptions } = {}) {
   // No trustProxy: do not allow clients to spoof forwarding headers to bypass limits.
   const app = Fastify({ logger: options.logger ?? false, bodyLimit: 8192,
     ajv: { customOptions: { coerceTypes: false, removeAdditional: false, useDefaults: false } } });
@@ -10,13 +11,15 @@ export async function buildApp(options: { rateLimitMax?: number; logger?: boolea
   app.addHook('onSend', async (_request, reply) => {
     reply.header('Cache-Control', 'no-store');
     reply.header('X-Content-Type-Options', 'nosniff');
-    reply.header('Content-Security-Policy', "default-src 'none'; frame-ancestors 'none'");
+    reply.header('Content-Security-Policy', reply.getHeader('content-type')?.toString().includes('text/html')
+      ? "default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; frame-src 'self' blob: about:; font-src data:; connect-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'"
+      : "default-src 'none'; frame-ancestors 'none'");
     reply.header('Referrer-Policy', 'no-referrer');
   });
   // No CORS wildcard and no authenticated/user-data endpoints in this milestone.
   app.get('/api/v1/health', async () => ({ status: 'ok', version: '82.0.0.0', release: 'development' }));
   app.get('/api/v1/capabilities', async () => ({
-    educationOffline: true, accounts: false, sync: false, onlineLicensing: false,
+    educationOffline: !options.cloud, accounts: !!options.cloud, sync: !!options.cloud, onlineLicensing: !!options.cloud,
     models: Object.fromEntries(Object.entries(models).map(([name, model]) => [name, {
       inputs: model.inputs, unit: model.unit, assumptions: model.assumptions,
     }])),
@@ -36,6 +39,7 @@ export async function buildApp(options: { rateLimitMax?: number; logger?: boolea
       throw error;
     }
   });
+  if (options.cloud) await cloudRoutes(app, options.cloud);
   app.setErrorHandler((error, _request, reply) => {
     const status = error instanceof Error && 'statusCode' in error ? error.statusCode : undefined;
     const code = typeof status === 'number' && status >= 400 && status < 500 ? status : 500;

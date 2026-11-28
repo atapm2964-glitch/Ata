@@ -1,9 +1,9 @@
 name: Backend 82 checks
 on:
   push:
-    paths: ['backend/**', 'scripts/audit-backend-science.py', '.github/workflows/backend-checks.yml']
+    paths: ['backend/**', 'web/**', '.dockerignore', 'scripts/**', 'tests/**', '.github/workflows/backend-checks.yml']
   pull_request:
-    paths: ['backend/**', 'scripts/audit-backend-science.py', '.github/workflows/backend-checks.yml']
+    paths: ['backend/**', 'web/**', '.dockerignore', 'scripts/**', 'tests/**', '.github/workflows/backend-checks.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -24,7 +24,26 @@ jobs:
         working-directory: backend
       - run: npm run build && npm test
         working-directory: backend
+      - run: pip install sympy==1.14.0
+      - run: python3 scripts/check-v82.py
+      - run: python3 scripts/audit-server82-science.py
       - run: python3 scripts/audit-backend-science.py
       - run: npm audit --omit=dev --audit-level=high
         working-directory: backend
-      - run: docker build -t atavision-backend:test backend
+      - run: docker build -f backend/Dockerfile -t atavision-backend:test .
+      - run: |
+          docker run -d --name av82-check -e PUBLIC_ORIGIN=https://app.test atavision-backend:test
+          docker exec av82-check node -e "setTimeout(async()=>{const r=await fetch('http://127.0.0.1:3000/api/v1/health');if(!r.ok)process.exit(1)},1000)"
+          docker stop av82-check
+      - run: npx playwright-core install --with-deps chromium
+        working-directory: backend
+      - run: node scripts/browser-server82.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: server82-browser-evidence
+          path: |
+            docs/BROWSER-SERVER82.json
+            docs/SCIENCE82-REAUDIT.json
+            .cache/server82-mobile.png
+            .cache/server82-desktop.png

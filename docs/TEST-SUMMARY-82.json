@@ -1,60 +1,57 @@
 {
-  "version": "82.0.0.0",
-  "status": "preview",
-  "html_sha256": "13b06593705902ad3055644b4e5074b1a157256460c96d573ad99c10ee5fbc67",
+  "status": "server-release-candidate",
+  "html_sha256": "a99e1e34cc1299c4e6ac6ed288c75f0b6324f55bc703b89a735a23c56a4aafa6",
   "checks": [
     {
       "name": "inline_script_0_syntax",
-      "passed": true,
-      "error": null
+      "passed": true
     },
     {
       "name": "inline_script_1_syntax",
-      "passed": true,
-      "error": null
+      "passed": true
     },
     {
       "name": "inline_script_2_syntax",
-      "passed": true,
-      "error": null
+      "passed": true
     },
     {
       "name": "inline_script_3_syntax",
-      "passed": true,
-      "error": null
+      "passed": true
     },
     {
       "name": "inline_script_4_syntax",
-      "passed": true,
-      "error": null
+      "passed": true
     },
     {
       "name": "inline_script_5_syntax",
-      "passed": true,
-      "error": null
+      "passed": true
     },
     {
       "name": "inline_script_6_syntax",
-      "passed": true,
-      "error": null
+      "passed": true
     },
     {
       "name": "inline_script_7_syntax",
-      "passed": true,
-      "error": null
+      "passed": true
     },
     {
       "name": "inline_script_8_syntax",
-      "passed": true,
-      "error": null
+      "passed": true
     },
     {
       "name": "inline_script_9_syntax",
-      "passed": true,
-      "error": null
+      "passed": true
     },
     {
-      "name": "version_metadata",
+      "name": "inline_script_10_syntax",
+      "passed": true
+    },
+    {
+      "name": "inline_script_11_syntax",
+      "passed": true
+    },
+    {
+      "name": "v82_version",
       "passed": true
     },
     {
@@ -62,28 +59,26 @@
       "passed": true
     },
     {
-      "name": "functional_selectors",
+      "name": "server_sync",
       "passed": true
     },
     {
-      "name": "transparency_connected",
+      "name": "old_privacy_claim_removed",
       "passed": true
     },
     {
-      "name": "reduced_motion",
+      "name": "motion_accessibility",
       "passed": true
     },
     {
-      "name": "high_contrast",
+      "name": "contrast_accessibility",
       "passed": true
     }
   ],
   "static_passed": true,
-  "browser_runtime_tested": false,
   "actual_android_install_tested": false,
   "actual_windows_install_tested": false,
   "antivirus_tested": false,
-  "v80_feature_parity_verified": false,
-  "all_images_16k": false,
-  "independent_multi_model_review": false
+  "independent_multi_model_review": false,
+  "zero_bug_guarantee": false
 }

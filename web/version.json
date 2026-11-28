@@ -1,12 +1,7 @@
 {
-  "app": "AtaVision",
-  "version": "82.0.0.0",
-  "channel": "preview",
-  "notesFa": "پیش‌نمایش ۸۲؛ برابری قابلیت‌ها با ۸۰، ارتقای درجا و تصاویر ۱۶K تأیید نشده‌اند.",
-  "downloads": {
-    "html": "AtaVision-82.0.0.0-Offline.html",
-    "android": "AtaVision-82.0.0.0-Android.apk",
-    "windowsPortable": "AtaVision-82.0.0.0-Windows-Portable-x64.exe",
-    "windowsSetup": "AtaVision-82.0.0.0-Windows-Setup-x64.exe"
-  }
+  "app":"AtaVision",
+  "version":"82.0.0.0",
+  "channel":"server-rc1",
+  "notesFa":"نسخهٔ سروری بر مبنای تأییدشدهٔ ۸۰؛ حساب، پشتیبان کامل و اشتراک آنلاین. نصب سرور و HTTPS لازم است؛ آزمون دستگاه واقعی هنوز انجام نشده است.",
+  "downloads":{"html":"AtaVision-82.0.0.0-Offline.html","android":"AtaVision-82.0.0.0-Android.apk","windowsPortable":"AtaVision-82.0.0.0-Windows-Portable-x64.exe","windowsSetup":"AtaVision-82.0.0.0-Windows-Setup-x64.exe"}
 }

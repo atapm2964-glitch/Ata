@@ -1,15 +1,24 @@
 services:
   api:
-    build: .
+    build:
+      context: ..
+      dockerfile: backend/Dockerfile
     init: true
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Set HTTPS public origin before deployment}
+      ALLOW_REGISTRATION: ${ALLOW_REGISTRATION:-false}
     ports:
-      # Local-only by default; production requires a reviewed HTTPS reverse proxy.
       - "127.0.0.1:3000:3000"
+    volumes:
+      - server-data:/data
+      - ../art:/art:ro
     read_only: true
     cap_drop: [ALL]
     security_opt:
       - no-new-privileges:true
     pids_limit: 100
-    mem_limit: 256m
+    mem_limit: 768m
     cpus: 1
     restart: unless-stopped
+volumes:
+  server-data:

@@ -1,0 +1,15 @@
+*
+!backend/
+!backend/src/
+!backend/src/**
+!backend/test/
+!backend/test/**
+!backend/package.json
+!backend/package-lock.json
+!backend/tsconfig.json
+!backend/art-manifest.json
+!web/
+!web/AtaVision-82.0.0.0-Offline.html
+!web/portal.html
+!web/portal.js
+!web/cloud82.js
